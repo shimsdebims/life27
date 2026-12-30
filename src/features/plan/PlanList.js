@@ -19,6 +19,7 @@ export default function PlanList({ k, view }) {
   const d = { ...blankDay(), ...(days[k] || {}) };
 
   const toggle = (it, v) => {
+    if (it.ptask) { const p = st.projects[it.ptask.p]; if (p) st.saveProject({ ...p, tasks: (p.tasks || []).map(x => (x.id === it.ptask.t ? { ...x, done: v } : x)) }); return; }
     if (it.proj) { const p = st.projects[it.proj]; if (p) st.saveProject({ ...p, status: v ? 'live' : 'progress' }); return; }
     st.setDay(k, togglePatch(it, d, v));
   };

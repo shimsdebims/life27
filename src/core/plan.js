@@ -68,7 +68,11 @@ export function planned(k, ctx) {
   }
   const n = C.night?.[wd];
   if (n && (!C.launch || dt <= parseKey(C.launch.date) || C.nightAfterLaunch)) out.push(item('night', n.title, 'projects', n.hobby ? 'hobby' : 'check', n.hobby, d, n.text));
-  for (const p of projects) if (p.golive === k) out.push({ id: 'gl-' + p.id, t: (C.work.label === 'Go-lives' ? 'Go-live: ' : '') + p.name, area: 'work', done: p.status === 'live', proj: p.id });
+  for (const p of projects) {
+    const area = p.area || 'work', isWork = area === 'work';
+    if (p.golive === k) out.push({ id: 'gl-' + p.id, t: (isWork && C.work?.label === 'Go-lives' ? 'Go-live: ' : 'Due: ') + p.name, area, done: p.status === 'live', proj: p.id });
+    for (const x of p.tasks || []) if (x.due === k) out.push({ id: 'pt-' + p.id + '-' + x.id, t: p.name + ': ' + x.t, area, done: !!x.done, ptask: { p: p.id, t: x.id } });
+  }
   for (const t of d.tasks || []) out.push({ id: 't-' + t.id, t: t.t, area: t.area, done: !!t.done, custom: t.id });
   return out;
 }

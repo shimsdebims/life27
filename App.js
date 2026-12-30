@@ -11,9 +11,10 @@ import Calendar from './src/features/calendar/Calendar';
 import Budget from './src/features/budget/Budget';
 import Money from './src/features/money/Money';
 import Connect from './src/features/connect/Connect';
+import Projects from './src/features/projects/Projects';
 import Lock from './src/features/lock/Lock';
 
-const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['budget', 'Budget'], ['money', 'Money']];
+const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['proj', 'Projects'], ['budget', 'Budget'], ['money', 'Money']];
 const PREF = 'life27-ui';
 
 function Shell() {
@@ -35,19 +36,20 @@ function Shell() {
     <View style={wide ? { gap: 6 } : { flexDirection: 'row', gap: 6 }}>
       {TABS.map(([k, l]) => (
         <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}
-          style={{ flex: wide ? 0 : 1, minHeight: 44, borderRadius: 12, paddingHorizontal: 14, justifyContent: 'center', alignItems: wide ? 'flex-start' : 'center', backgroundColor: tab === k ? t.lime : 'transparent' }}>
-          <Text style={{ color: tab === k ? t.g : wide ? '#fff' : t.ink, fontWeight: tab === k ? '700' : '500', fontSize: 15 }}>{l}</Text>
+          style={{ flex: wide ? 0 : 1, minHeight: 44, borderRadius: 12, paddingHorizontal: wide ? 14 : 2, justifyContent: 'center', alignItems: wide ? 'flex-start' : 'center', backgroundColor: tab === k ? t.lime : 'transparent' }}>
+          <Text style={{ color: tab === k ? t.g : wide ? '#fff' : t.ink, fontWeight: tab === k ? '700' : '500', fontSize: wide ? 15 : 13 }}>{l}</Text>
         </Pressable>
       ))}
     </View>
   );
-  const viewBar = (tab === 'today' || tab === 'cal') && (
+  const viewBar = (tab === 'today' || tab === 'cal' || tab === 'proj') && (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 14 }}>
       {views.map(([k, l]) => <Chip key={k} label={l} on={view === k} color={C.areas[k]?.color} onPress={() => pickView(k)} />)}
     </View>
   );
   const screen = tab === 'today' ? <Today view={view} date={date} setDate={setDate} />
     : tab === 'cal' ? <Calendar view={view} openDay={d => { setDate(d); setTab('today'); }} />
+    : tab === 'proj' ? <Projects view={view} />
     : tab === 'budget' ? <Budget /> : <Money />;
   const onRefresh = async () => { setBusy(true); await st.refresh(); setBusy(false); };
 
