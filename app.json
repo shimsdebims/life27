@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "2027",
+    "slug": "life27",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#00463c",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.shims.life27"
+    },
+    "android": {
+      "package": "com.shims.life27"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "2027",
+      "shortName": "2027",
+      "themeColor": "#00463c",
+      "backgroundColor": "#00463c"
+    },
+    "experiments": {
+      "baseUrl": "/life27"
+    }
+  }
+}
