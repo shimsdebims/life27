@@ -1,5 +1,6 @@
 // Connect this device to your Google Sheet. The URL and token are stored on this device only.
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { savedPassword, lock } from '../lock/Lock';
 import { View, Text } from 'react-native';
 import { useStore } from '../../core/store';
 import { useTheme, Small, Input, Btn, Card, row } from '../../core/ui';
@@ -7,6 +8,7 @@ import { useTheme, Small, Input, Btn, Card, row } from '../../core/ui';
 export default function Connect({ firstRun }) {
   const t = useTheme(); const st = useStore();
   const [url, setUrl] = useState(''); const [token, setToken] = useState('');
+  useEffect(() => { savedPassword().then(p => p && setToken(t0 => t0 || p)).catch(() => {}); }, []);
   const [busy, setBusy] = useState(false); const [msg, setMsg] = useState('');
 
   if (st.conn && !firstRun) {
@@ -16,6 +18,7 @@ export default function Connect({ firstRun }) {
         <View style={[row, { marginTop: 8 }]}>
           <Btn small label="Sync now" onPress={st.refresh} />
           <Btn small color={t.mute} label="Disconnect this device" onPress={st.disconnect} />
+          <Btn small color={t.coral} label="Lock" onPress={async () => { await lock(); if (typeof window !== 'undefined' && window.location) window.location.reload(); }} />
         </View>
       </View>
     );

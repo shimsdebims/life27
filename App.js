@@ -11,6 +11,7 @@ import Calendar from './src/features/calendar/Calendar';
 import Budget from './src/features/budget/Budget';
 import Money from './src/features/money/Money';
 import Connect from './src/features/connect/Connect';
+import Lock from './src/features/lock/Lock';
 
 const TABS = [['today', 'Today'], ['cal', 'Calendar'], ['budget', 'Budget'], ['money', 'Money']];
 const PREF = 'life27-ui';
@@ -98,7 +99,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="light" />
       <View style={{ flex: 1, backgroundColor: t.bg }}>
-        <StoreProvider><Shell /></StoreProvider>
+        <Lock><StoreProvider><Shell /></StoreProvider></Lock>
       </View>
     </SafeAreaProvider>
   );
